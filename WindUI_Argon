@@ -165,7 +165,7 @@ end
 function j.UpdateFont(l)
 j.Font=l
 for m,p in next,j.FontObjects do
-p.FontFace=Font.new(l,p.FontFace.Weight,p.FontFace.Style)
+pcall(function()p.FontFace=Font.new(l,p.FontFace.Weight,p.FontFace.Style)end)
 end
 end
 
