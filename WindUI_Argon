@@ -157,15 +157,31 @@ j.Theme=l
 j.UpdateTheme(nil,true)
 end
 
+-- FIX: FontFace okuma/yazma bazi executor'larda "lacking capability Plugin"
+-- hatasi verebiliyor. Her nesne pcall ile korunuyor; erisilemeyen ya da
+-- yok edilmis nesneler listeden cikariliyor, boylece script durmuyor.
+local function ApplyFontToObject(p,l)
+return pcall(function()
+local ff=p.FontFace
+p.FontFace=Font.new(l,ff.Weight,ff.Style)
+end)
+end
+
 function j.AddFontObject(l)
+-- Eskiden her yeni nesnede TUM liste yeniden guncelleniyordu (gereksiz ve
+-- hatanin tetiklendigi yer). Artik sadece yeni nesneye font uygulaniyor.
+if ApplyFontToObject(l,j.Font)then
 table.insert(j.FontObjects,l)
-j.UpdateFont(j.Font)
+end
 end
 
 function j.UpdateFont(l)
 j.Font=l
-for m,p in next,j.FontObjects do
-p.FontFace=Font.new(l,p.FontFace.Weight,p.FontFace.Style)
+for m=#j.FontObjects,1,-1 do
+local p=j.FontObjects[m]
+if not ApplyFontToObject(p,l)then
+table.remove(j.FontObjects,m)
+end
 end
 end
 
