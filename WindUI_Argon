@@ -165,7 +165,7 @@ end
 function j.UpdateFont(l)
 j.Font=l
 for m,p in next,j.FontObjects do
-pcall(function()p.FontFace=Font.new(l,p.FontFace.Weight,p.FontFace.Style)end)
+p.FontFace=Font.new(l,p.FontFace.Weight,p.FontFace.Style)
 end
 end
 
@@ -285,16 +285,12 @@ function j.New(l,m,p)
 local r=Instance.new(l)
 
 for u,v in next,j.DefaultProperties[l]or{}do
-pcall(function()r[u]=v end)
+r[u]=v
 end
 
 for x,z in next,m or{}do
 if x~="ThemeTag"then
-local _ok=pcall(function()r[x]=z end)
-if not _ok then
-if setthreadidentity then pcall(setthreadidentity,8)end
-pcall(function()r[x]=z end)
-end
+r[x]=z
 end
 if j.Localization and j.Localization.Enabled and x=="Text"then
 local A=string.match(z,"^"..j.Localization.Prefix.."(.+)")
@@ -308,11 +304,7 @@ end
 end
 
 for A,B in next,p or{}do
-local _ok=pcall(function()B.Parent=r end)
-if not _ok then
-if setthreadidentity then pcall(setthreadidentity,8)end
-pcall(function()B.Parent=r end)
-end
+B.Parent=r
 end
 
 if m and m.ThemeTag then
